@@ -24,7 +24,7 @@ LOW_RISK = {"age": "[40-50)", "gender": "Male", "time_in_hospital": 2,
 def test_health():
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok"}
+    assert response.json() == {"status": "good"}
 
 
 def test_high_risk_patient():
