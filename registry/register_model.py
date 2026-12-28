@@ -1,10 +1,11 @@
 # ===== 1. Import the libraries =====
+import os
 import mlflow
 from mlflow import MlflowClient
 
 # ===== 2. Connect to the same database as training/train_mlflow.py =====
 # Run this script from the project root: python registry/register_model.py
-mlflow.set_tracking_uri("sqlite:///mlflow.db")
+mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db"))
 
 # ===== 3. Find the best run (same logic as lire_runs.py) =====
 runs = mlflow.search_runs(

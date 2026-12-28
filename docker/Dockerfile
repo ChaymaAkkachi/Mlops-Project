@@ -12,6 +12,7 @@ COPY api/model/ api/model/
 
 # Load the model from the folder, not from MLflow
 ENV MODEL_URI=api/model
-
+# Show Python messages in the logs immediately
+ENV PYTHONUNBUFFERED=1
 EXPOSE 8000
 CMD ["uvicorn", "api.app:app", "--host", "0.0.0.0", "--port", "8000"]
