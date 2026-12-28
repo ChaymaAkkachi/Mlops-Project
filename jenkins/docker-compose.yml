@@ -1,0 +1,17 @@
+services:
+  jenkins:
+    build: .
+    container_name: jenkins
+    # root is needed to use Docker Desktop from the container (lab only)
+    user: root
+    ports:
+      - "8080:8080"
+    volumes:
+      # Keeps the Jenkins configuration
+      - jenkins-data:/var/jenkins_home
+      # Lets Jenkins use Docker on your PC
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  jenkins-data:
