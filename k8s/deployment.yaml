@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: ghcr.io/chaymaakkachi/readmission-api:4f225289e9dff9b077d1e0ea65b3e311a2124923
+          image: ghcr.io/chaymaakkachi/readmission-api:4fd20344d3fd674d16bdd80df5675633a94b01df
           ports:
             - containerPort: 8000
           # Send requests to a pod only when /health answers
