@@ -4,3 +4,4 @@ mlflow.db
 __pycache__/
 .env
 *.env
+api/model
