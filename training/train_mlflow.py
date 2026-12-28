@@ -1,4 +1,5 @@
 # ===== 1. Import the libraries =====
+import os
 import pandas as pd
 import mlflow
 import mlflow.sklearn
@@ -72,7 +73,7 @@ def run_trial(name, classifier):
               "| f1:", round(f1_score(y_test, pred), 3))
 
 # ===== 6. Main program: 3 trials = 3 runs =====
-mlflow.set_tracking_uri("sqlite:///mlflow.db")
+mlflow.set_tracking_uri(os.getenv("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db"))
 mlflow.set_experiment("diabetes-readmission")
 
 run_trial("logistic-regression",
