@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: readmission-api
+spec:
+  replicas: 3                     # 3 copies, always
+  selector:
+    matchLabels:
+      app: readmission-api        # manage the pods with this label
+  template:
+    metadata:
+      labels:
+        app: readmission-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/chaymaakkachi/readmission-api:4fd20344d3fd674d16bdd80df5675633a94b01df
+          ports:
+            - containerPort: 8000
+          # Send requests to a pod only when /health answers
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 5
